@@ -1,4 +1,4 @@
-import { Component, OnInit, signal, inject } from '@angular/core';
+import { Component, OnInit, signal, inject, computed } from '@angular/core';
 import { VerbService } from '../../services/verb.service';
 import { IVerb } from '../../models/verb.model';
 import { LanguageLevel } from '../../models/language-level.enum';
@@ -6,38 +6,8 @@ import { shuffleArray } from '../../helpers/shuffle.helper';
 import { take } from 'rxjs/operators';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ProgressService } from '../../services/progress.service';
+import { LocalizationService } from '../../services/localization.service';
 
-// локализация пойдет в LocalizationService
-const TRANSLATIONS: Record<string, Record<string, string>> = {
-  ru: {
-    check: 'Проверить',
-    awesome: 'Отлично!',
-    correct_desc: 'Вы ответили правильно.',
-    error: 'Ошибка',
-    correct_was: 'Правильный ответ',
-    continue: 'Дальше',
-    level_passed: 'Уровень пройден! ',
-    next_unlocked: 'Следующий уровень успешно разблокирован.',
-    game_over: 'Игра окончена! ',
-    try_again_desc: 'У вас закончились жизни. Попробуйте еще раз.',
-    retry: 'Повторить',
-    menu: 'В главное меню'
-  },
-  en: {
-    check: 'Check',
-    awesome: 'Awesome!',
-    correct_desc: 'Your answer is correct.',
-    error: 'Error',
-    correct_was: 'Correct answer',
-    continue: 'Continue',
-    level_passed: 'Level Completed! ',
-    next_unlocked: 'The next language level is now unlocked.',
-    game_over: 'Game Over! ',
-    try_again_desc: 'You have run out of lives. Please try again.',
-    retry: 'Try Again',
-    menu: 'To the Main Menu'
-  }
-};
 
 @Component({
   selector: 'app-trainer',
@@ -50,6 +20,7 @@ export class TrainerComponent implements OnInit {
   private router = inject(Router);
   private progressService = inject(ProgressService);
   private verbService = inject(VerbService);
+  protected loc = inject(LocalizationService);
 
   // Состояния промежуточных экранов 
   protected isLevelFinished = signal<boolean>(false);
@@ -68,15 +39,12 @@ export class TrainerComponent implements OnInit {
   protected isAnswerChecked = signal<boolean>(false);
   protected isCurrentAnswerCorrect = signal<boolean>(false);
 
-  private selectedLevel = signal<number>(1); 
-  protected totalVerbs = signal<number>(0);  
-
-  private interfaceLanguage: string = ''; 
-  private studiedLanguage = signal<string>(''); 
+  private selectedLevel = signal<number>(1);
+  protected totalVerbs = signal<number>(0);
+  // when the second language is added (de), move studiedLanguage to ProgressService
+  private studiedLanguage = signal<string>('');
 
   ngOnInit(): void {
-    this.initInterfaceLanguage();
-
     // вытаскиваем язык и уровень из адресной строки/роутера
     const lang = this.route.snapshot.paramMap.get('lang') || 'en';
     const level = Number(this.route.snapshot.paramMap.get('level')) || 1;
@@ -85,25 +53,11 @@ export class TrainerComponent implements OnInit {
     this.initializeLevel(level);
   }
 
-  // LocalizationService Автоопределение языка телефона для интерфейса доделать.
-  private initInterfaceLanguage(): void {
-    const deviceLang = navigator.language.split('-')[0];
-    // Если язык поддерживается — ставим его, иначе дефолтный русский
-    // this.currentLanguageCode = TRANSLATIONS[deviceLang] ? deviceLang : 'ru';
-    this.interfaceLanguage = 'ru';
-  }
-
-  // Функция-переводчик для HTML шаблона
-  // в след версиях перенести в сервис локализации
-  protected t(key: string): string {
-    return TRANSLATIONS[this.interfaceLanguage]?.[key] || key;
-  }
-
   // Динамическое получение имени уровня из Enum 
-  protected getLevelName(): string {
+  protected readonly levelName = computed(() => {
     const levelNum = this.selectedLevel();
-    return LanguageLevel[levelNum] ? `${LanguageLevel[levelNum]}` : 'Custom Level';
-  }
+    return LanguageLevel[levelNum] ? `${LanguageLevel[levelNum]}` : this.loc.t('custom_level');
+  });
 
   protected restartLevel(): void {
     this.resetLevel();
@@ -208,6 +162,7 @@ export class TrainerComponent implements OnInit {
 
   // 20 11 навигация кнопки "дальше"
   protected goToNextLevel(): void {
+    // 08 12 тут по хорошему бы проверять, доступен ли след уровень
     const nextLevel = this.selectedLevel() + 1;
 
     this.router.navigate(['/trainer', this.studiedLanguage(), nextLevel]).then(() => {
@@ -220,6 +175,6 @@ export class TrainerComponent implements OnInit {
     // Загружаем глаголы с бэкенда или ассетов
     this.verbService.getVerbs(this.studiedLanguage(), level)
       .pipe(take(1))
-      .subscribe((verbs) => this.startLevel(verbs));
+      .subscribe((verbs) => this.startLevel(verbs)); // 08 12 вот тут надо делать проверку на наличие глаголов на уровне
   }
 }

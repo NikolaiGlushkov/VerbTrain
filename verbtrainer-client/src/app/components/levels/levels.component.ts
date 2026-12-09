@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
 import { ProgressService } from '../../services/progress.service';
 import { LanguageLevel } from '../../models/language-level.enum';
+import { LocalizationService } from '../../services/localization.service';
 
 @Component({
   selector: 'app-levels',
@@ -17,6 +18,7 @@ export class LevelsComponent {
 
   // 20.11 получаем все доступные уровни из progressService
   protected levels = this.progressService.getLevelsForMenu();
+  protected loc = inject(LocalizationService);
 
   // Проверяем доступность уровня через сервис
   protected isLocked(levelId: number): boolean {
@@ -25,7 +27,7 @@ export class LevelsComponent {
 
   protected selectLevel(levelId: number): void {
     if (!this.isLocked(levelId)) {
-      // Пока хардкод 'en'
+      // Пока хардкод изучаемый язык 'en'
       this.router.navigate(['/trainer', 'en', levelId]);
     }
   }
