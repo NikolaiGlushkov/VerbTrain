@@ -1,6 +1,6 @@
 <div class="trainer-container">
 
-  @if (!isLevelFinished() && !isGameOver()) {
+  @if (!isLevelFinished() && !isGameOver() && !isFinalVictory()) {
   <!-- Верхняя зона: Прогресс-бар и Жизни -->
   <div class="top-header-zone">
     <div class="progress-container">
@@ -17,7 +17,7 @@
   <!-- Карточка вопроса -->
   <div class="quiz-card">
     <!-- Динамический уровень языка -->
-    <span class="level-badge">{{ getLevelName() }}</span>
+    <span class="level-badge">{{ levelName() }}</span>
     <h1 class="infinitive">{{ currentVerb()?.infinitive }}</h1>
     <p class="translation">{{ currentVerb()?.translation }}</p>
 
@@ -62,47 +62,58 @@
   <!-- КНОПКА ПРОВЕРКИ  -->
   <div class="action-block">
     <button class="check-btn" [disabled]="!selectedAnswer()" (click)="onCheckAnswer()">
-      {{ t('check') }}
+      {{ loc.t('check') }}
     </button>
   </div>
   <!-- Выезжающая шторка  -->
-  <div class="result-panel" 
-       [class.visible]="isAnswerChecked()" 
-       [class.correct]="isCurrentAnswerCorrect()"
-       [class.wrong]="!isCurrentAnswerCorrect()">
+  <div class="result-panel" [class.visible]="isAnswerChecked()" [class.correct]="isCurrentAnswerCorrect()"
+    [class.wrong]="!isCurrentAnswerCorrect()">
 
     <div class="result-text">
       @if (isCurrentAnswerCorrect()) {
-      <h2>{{ t('awesome') }}</h2>
-      <p>{{ t('correct_desc') }}</p>
+      <h2>{{ loc.t('awesome') }}</h2>
+      <p>{{ loc.t('correct_desc') }}</p>
       } @else {
-      <h2>{{ t('error') }}</h2>
-      <p>{{ t('correct_was') }}: <strong>{{ getCorrectAnswerString() }}</strong></p>
+      <h2>{{ loc.t('error') }}</h2>
+      <p>{{ loc.t('correct_was') }}: <strong>{{ getCorrectAnswer() }}</strong></p>
       }
     </div>
 
-    <button class="next-btn" (click)="onNextQuestion()">{{ t('continue') }}</button>
+    <button class="next-btn" (click)="onNextQuiz()">{{ loc.t('continue') }}</button>
   </div>
   }
-  <!-- ЭКРАН 2: ПРОМЕЖУТОЧНЫЙ ЭКРАН ПОБЕДЫ  -->
+  
+  <!-- ЭКРАНЫ ПРОМЕЖУТОЧНОЙ ПОБЕДЫ  -->
   @if (isLevelFinished()) {
   <div class="end-screen success-screen">
     <div class="icon-celebrate">🎉</div>
-    <h1>{{ t('level_passed') }}</h1>
-    <p>{{ t('next_unlocked') }}</p>
-    <button class="check-btn" (click)="goToNextLevel()">{{ t('continue') }}</button>
-    <button class="check-btn" (click)="goToMenu()"> {{ t('menu') }} </button>
+    <h1>{{ loc.t('level_passed') }}</h1>
+    <p>{{ loc.t('next_unlocked') }}</p>
+    <button class="check-btn" (click)="goToNextLevel()">{{ loc.t('continue') }}</button>
+    <button class="check-btn" (click)="goToMenu()"> {{ loc.t('menu') }} </button>
   </div>
   }
 
-  <!-- ЭКРАН 3: ЭКРАН GAME OVER -->
+
+  <!-- ЭКРАН 4: GAME OVER -->
   @if (isGameOver()) {
   <div class="end-screen fatal-screen">
     <div class="icon-celebrate">💔</div>
-    <h1>{{ t('game_over') }}</h1>
-    <p>{{ t('try_again_desc') }}</p>
-    <button class="check-btn" (click)="resetGame()">{{ t('retry') }}</button>
-    <button class="check-btn" (click)="goToMenu()"> {{ t('menu') }} </button>
+    <h1>{{ loc.t('game_over') }}</h1>
+    <p>{{ loc.t('try_again_desc') }}</p>
+    <button class="check-btn" (click)="restartLevel()">{{ loc.t('retry') }}</button>
+    <button class="check-btn" (click)="goToMenu()"> {{ loc.t('menu') }} </button>
   </div>
   }
+
+  <!-- ЭКРАН ОКОНЧАТЕЛЬНОЙ ПОБЕДЫ -->
+
+@if (isFinalVictory()) {
+  <div class="end-screen final-victory-screen">
+    <div class="icon-celebrate">🏆</div>
+    <h1>{{ loc.t('game_finished') }}</h1>
+    <p>{{ loc.t('congratulation') }}</p>
+    <button class="check-btn" (click)="goToMenu()">{{ loc.t('menu') }}</button>
+  </div>
+}
 </div>

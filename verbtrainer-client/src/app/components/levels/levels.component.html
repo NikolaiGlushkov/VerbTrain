@@ -1,5 +1,5 @@
 <div class="levels-container">
-  <h1 class="menu-title">Выберите уровень английского</h1>
+  <h1 class="menu-title">{{ loc.t('select_level') }}</h1>
   
   <div class="levels-list">
     @for (level of levels; track level.id) {
@@ -9,7 +9,7 @@
         [disabled]="isLocked(level.id)"
         (click)="selectLevel(level.id)">
         
-        <span class="level-name">{{ level.name }}</span>
+        <span class="level-name">{{ loc.t(level.name) }}</span>
         @if (isLocked(level.id)) {
           <span class="lock-icon">🔒</span>
         }
