@@ -21,46 +21,6 @@
     },
     {
         "id": 2,
-        "infinitive": "become",
-        "languageLevel": 1,
-        "form2": "became",
-        "form3": "become",
-        "translation": "становиться",
-        "form2Distractors": [
-            "bekame",
-            "become",
-            "becomed",
-            "becaim"
-        ],
-        "form3Distractors": [
-            "becomen",
-            "bekome",
-            "became",
-            "becomed"
-        ]
-    },
-    {
-        "id": 3,
-        "infinitive": "begin",
-        "languageLevel": 1,
-        "form2": "began",
-        "form3": "begun",
-        "translation": "начинать",
-        "form2Distractors": [
-            "begined",
-            "beegen",
-            "bigen",
-            "begen"
-        ],
-        "form3Distractors": [
-            "begined",
-            "began",
-            "begone",
-            "begon"
-        ]
-    },
-    {
-        "id": 4,
         "infinitive": "break",
         "languageLevel": 1,
         "form2": "broke",
@@ -80,7 +40,7 @@
         ]
     },
     {
-        "id": 5,
+        "id": 3,
         "infinitive": "bring",
         "languageLevel": 1,
         "form2": "brought",
@@ -100,7 +60,7 @@
         ]
     },
     {
-        "id": 6,
+        "id": 4,
         "infinitive": "buy",
         "languageLevel": 1,
         "form2": "bought",
@@ -120,7 +80,7 @@
         ]
     },
     {
-        "id": 7,
+        "id": 5,
         "infinitive": "catch",
         "languageLevel": 1,
         "form2": "caught",
@@ -140,7 +100,7 @@
         ]
     },
     {
-        "id": 8,
+        "id": 6,
         "infinitive": "come",
         "languageLevel": 1,
         "form2": "came",
@@ -160,7 +120,7 @@
         ]
     },
     {
-        "id": 9,
+        "id": 7,
         "infinitive": "do",
         "languageLevel": 1,
         "form2": "did",
@@ -180,7 +140,7 @@
         ]
     },
     {
-        "id": 10,
+        "id": 8,
         "infinitive": "drink",
         "languageLevel": 1,
         "form2": "drank",
@@ -200,12 +160,12 @@
         ]
     },
     {
-        "id": 11,
+        "id": 9,
         "infinitive": "drive",
         "languageLevel": 1,
         "form2": "drove",
         "form3": "driven",
-        "translation": "ехать, водить",
+        "translation": "ехать (за рулем), водить",
         "form2Distractors": [
             "drived",
             "drave",
@@ -220,7 +180,7 @@
         ]
     },
     {
-        "id": 12,
+        "id": 10,
         "infinitive": "eat",
         "languageLevel": 1,
         "form2": "ate",
@@ -240,27 +200,7 @@
         ]
     },
     {
-        "id": 13,
-        "infinitive": "fall",
-        "languageLevel": 1,
-        "form2": "fell",
-        "form3": "fallen",
-        "translation": "падать",
-        "form2Distractors": [
-            "felled",
-            "falled",
-            "fault",
-            "feel"
-        ],
-        "form3Distractors": [
-            "fellen",
-            "follen",
-            "feelen",
-            "fault"
-        ]
-    },
-    {
-        "id": 14,
+        "id": 11,
         "infinitive": "find",
         "languageLevel": 1,
         "form2": "found",
@@ -280,8 +220,8 @@
         ]
     },
     {
-        "id": 15,
-        "infinitive": "get (Brit.) ",
+        "id": 12,
+        "infinitive": "get (Brit.)",
         "languageLevel": 1,
         "form2": "got",
         "form3": "got",
@@ -296,11 +236,12 @@
             "gought",
             "goten",
             "gettin",
-            "goat"
+            "goat",
+            "gotten"
         ]
     },
     {
-        "id": 16,
+        "id": 13,
         "infinitive": "get (Amer.)",
         "languageLevel": 1,
         "form2": "got",
@@ -320,7 +261,7 @@
         ]
     },
     {
-        "id": 17,
+        "id": 14,
         "infinitive": "give",
         "languageLevel": 1,
         "form2": "gave",
@@ -340,7 +281,7 @@
         ]
     },
     {
-        "id": 18,
+        "id": 15,
         "infinitive": "go",
         "languageLevel": 1,
         "form2": "went",
@@ -360,7 +301,7 @@
         ]
     },
     {
-        "id": 19,
+        "id": 16,
         "infinitive": "have",
         "languageLevel": 1,
         "form2": "had",
@@ -380,7 +321,7 @@
         ]
     },
     {
-        "id": 20,
+        "id": 17,
         "infinitive": "know",
         "languageLevel": 1,
         "form2": "knew",
@@ -400,7 +341,7 @@
         ]
     },
     {
-        "id": 21,
+        "id": 18,
         "infinitive": "make",
         "languageLevel": 1,
         "form2": "made",
@@ -420,7 +361,28 @@
         ]
     },
     {
-        "id": 22,
+        "id": 19,
+        "infinitive": "put",
+        "languageLevel": 1,
+        "form2": "put",
+        "form3": "put",
+        "translation": "класть, ставить",
+        "form2Distractors": [
+            "pat",
+            "pet",
+            "pouted",
+            "puted"
+        ],
+        "form3Distractors": [
+            "pought",
+            "puten",
+            "puted",
+            "putten",
+            "putin"
+        ]
+    },
+    {
+        "id": 20,
         "infinitive": "run",
         "languageLevel": 1,
         "form2": "ran",
@@ -440,7 +402,7 @@
         ]
     },
     {
-        "id": 23,
+        "id": 21,
         "infinitive": "say",
         "languageLevel": 1,
         "form2": "said",
@@ -460,7 +422,7 @@
         ]
     },
     {
-        "id": 24,
+        "id": 22,
         "infinitive": "see",
         "languageLevel": 1,
         "form2": "saw",
@@ -480,7 +442,27 @@
         ]
     },
     {
-        "id": 25,
+        "id": 23,
+        "infinitive": "swim",
+        "languageLevel": 1,
+        "form2": "swam",
+        "form3": "swum",
+        "translation": "плавать",
+        "form2Distractors": [
+            "swimmed",
+            "swum",
+            "swem",
+            "swamed"
+        ],
+        "form3Distractors": [
+            "swam",
+            "swimmen",
+            "swummed",
+            "swimen"
+        ]
+    },
+    {
+        "id": 24,
         "infinitive": "take",
         "languageLevel": 1,
         "form2": "took",
@@ -500,7 +482,7 @@
         ]
     },
     {
-        "id": 26,
+        "id": 25,
         "infinitive": "teach",
         "languageLevel": 1,
         "form2": "taught",
@@ -520,7 +502,67 @@
         ]
     },
     {
+        "id": 26,
+        "infinitive": "understand",
+        "languageLevel": 1,
+        "form2": "understood",
+        "form3": "understood",
+        "translation": "понимать",
+        "form2Distractors": [
+            "understanded",
+            "understoud",
+            "understad",
+            "understant"
+        ],
+        "form3Distractors": [
+            "understanden",
+            "understooden",
+            "understoden",
+            "understoud"
+        ]
+    },
+    {
         "id": 27,
+        "infinitive": "become",
+        "languageLevel": 2,
+        "form2": "became",
+        "form3": "become",
+        "translation": "становиться",
+        "form2Distractors": [
+            "bekame",
+            "become",
+            "becomed",
+            "becaim"
+        ],
+        "form3Distractors": [
+            "becomen",
+            "bekome",
+            "became",
+            "becomed"
+        ]
+    },
+    {
+        "id": 28,
+        "infinitive": "begin",
+        "languageLevel": 2,
+        "form2": "began",
+        "form3": "begun",
+        "translation": "начинать",
+        "form2Distractors": [
+            "begined",
+            "beegen",
+            "bigen",
+            "begen"
+        ],
+        "form3Distractors": [
+            "begined",
+            "began",
+            "begone",
+            "begon"
+        ]
+    },
+    {
+        "id": 29,
         "infinitive": "build",
         "languageLevel": 2,
         "form2": "built",
@@ -540,7 +582,7 @@
         ]
     },
     {
-        "id": 28,
+        "id": 30,
         "infinitive": "choose",
         "languageLevel": 2,
         "form2": "chose",
@@ -560,7 +602,7 @@
         ]
     },
     {
-        "id": 29,
+        "id": 31,
         "infinitive": "cost",
         "languageLevel": 2,
         "form2": "cost",
@@ -580,7 +622,7 @@
         ]
     },
     {
-        "id": 30,
+        "id": 32,
         "infinitive": "cut",
         "languageLevel": 2,
         "form2": "cut",
@@ -600,7 +642,27 @@
         ]
     },
     {
-        "id": 31,
+        "id": 33,
+        "infinitive": "fall",
+        "languageLevel": 2,
+        "form2": "fell",
+        "form3": "fallen",
+        "translation": "падать",
+        "form2Distractors": [
+            "felled",
+            "falled",
+            "fault",
+            "feel"
+        ],
+        "form3Distractors": [
+            "fellen",
+            "follen",
+            "feelen",
+            "fault"
+        ]
+    },
+    {
+        "id": 34,
         "infinitive": "feel",
         "languageLevel": 2,
         "form2": "felt",
@@ -620,27 +682,7 @@
         ]
     },
     {
-        "id": 32,
-        "infinitive": "fight",
-        "languageLevel": 2,
-        "form2": "fought",
-        "form3": "fought",
-        "translation": "бороться, драться",
-        "form2Distractors": [
-            "fighted",
-            "fit",
-            "foll",
-            "foughten"
-        ],
-        "form3Distractors": [
-            "faught",
-            "fighten",
-            "foul",
-            "fout"
-        ]
-    },
-    {
-        "id": 33,
+        "id": 35,
         "infinitive": "fly",
         "languageLevel": 2,
         "form2": "flew",
@@ -656,11 +698,12 @@
             "flewn",
             "flowed",
             "flu",
-            "flyen"
+            "flyen",
+            "flawn"
         ]
     },
     {
-        "id": 34,
+        "id": 36,
         "infinitive": "forget",
         "languageLevel": 2,
         "form2": "forgot",
@@ -680,7 +723,7 @@
         ]
     },
     {
-        "id": 35,
+        "id": 37,
         "infinitive": "grow",
         "languageLevel": 2,
         "form2": "grew",
@@ -700,7 +743,7 @@
         ]
     },
     {
-        "id": 36,
+        "id": 38,
         "infinitive": "hear",
         "languageLevel": 2,
         "form2": "heard",
@@ -720,67 +763,7 @@
         ]
     },
     {
-        "id": 37,
-        "infinitive": "hit",
-        "languageLevel": 2,
-        "form2": "hit",
-        "form3": "hit",
-        "translation": "ударять",
-        "form2Distractors": [
-            "hat",
-            "heat",
-            "hitted",
-            "hot"
-        ],
-        "form3Distractors": [
-            "height",
-            "hid",
-            "hiten",
-            "hitten"
-        ]
-    },
-    {
-        "id": 38,
-        "infinitive": "hold",
-        "languageLevel": 2,
-        "form2": "held",
-        "form3": "held",
-        "translation": "держать",
-        "form2Distractors": [
-            "hald",
-            "heled",
-            "holded",
-            "hole"
-        ],
-        "form3Distractors": [
-            "helden",
-            "holden",
-            "holed",
-            "holt"
-        ]
-    },
-    {
         "id": 39,
-        "infinitive": "hurt",
-        "languageLevel": 2,
-        "form2": "hurt",
-        "form3": "hurt",
-        "translation": "ранить, причинять боль",
-        "form2Distractors": [
-            "hard",
-            "hart",
-            "heart",
-            "hurted"
-        ],
-        "form3Distractors": [
-            "heard",
-            "hurten",
-            "hurting",
-            "hut"
-        ]
-    },
-    {
-        "id": 40,
         "infinitive": "keep",
         "languageLevel": 2,
         "form2": "kept",
@@ -793,14 +776,14 @@
             "kopt"
         ],
         "form3Distractors": [
-            "cape",
+            "kape",
             "keepen",
             "kepten",
-            "zipped"
+            "kipped"
         ]
     },
     {
-        "id": 41,
+        "id": 40,
         "infinitive": "leave",
         "languageLevel": 2,
         "form2": "left",
@@ -820,7 +803,7 @@
         ]
     },
     {
-        "id": 42,
+        "id": 41,
         "infinitive": "let",
         "languageLevel": 2,
         "form2": "let",
@@ -840,7 +823,7 @@
         ]
     },
     {
-        "id": 43,
+        "id": 42,
         "infinitive": "lose",
         "languageLevel": 2,
         "form2": "lost",
@@ -860,7 +843,7 @@
         ]
     },
     {
-        "id": 44,
+        "id": 43,
         "infinitive": "meet",
         "languageLevel": 2,
         "form2": "met",
@@ -880,7 +863,7 @@
         ]
     },
     {
-        "id": 45,
+        "id": 44,
         "infinitive": "pay",
         "languageLevel": 2,
         "form2": "paid",
@@ -900,27 +883,7 @@
         ]
     },
     {
-        "id": 46,
-        "infinitive": "put",
-        "languageLevel": 2,
-        "form2": "put",
-        "form3": "put",
-        "translation": "класть, ставить",
-        "form2Distractors": [
-            "pat",
-            "pet",
-            "pouted",
-            "puted"
-        ],
-        "form3Distractors": [
-            "pought",
-            "puten",
-            "puted",
-            "putten"
-        ]
-    },
-    {
-        "id": 47,
+        "id": 45,
         "infinitive": "read",
         "languageLevel": 2,
         "form2": "read",
@@ -940,27 +903,27 @@
         ]
     },
     {
-        "id": 48,
-        "infinitive": "ring",
+        "id": 46,
+        "infinitive": "ride",
         "languageLevel": 2,
-        "form2": "rang",
-        "form3": "rung",
-        "translation": "звонить",
+        "form2": "rode",
+        "form3": "ridden",
+        "translation": "ездить верхом/пассажиром",
         "form2Distractors": [
-            "rangan",
-            "ringed",
-            "rong",
-            "rung"
+            "rided",
+            "rid",
+            "road",
+            "roded"
         ],
         "form3Distractors": [
-            "rang",
-            "ringen",
-            "rink",
-            "rungen"
+            "riden",
+            "roden",
+            "rided",
+            "rode"
         ]
     },
     {
-        "id": 49,
+        "id": 47,
         "infinitive": "sell",
         "languageLevel": 2,
         "form2": "sold",
@@ -970,17 +933,19 @@
             "celled",
             "sald",
             "selled",
-            "sild"
+            "sild",
+            "solt"
         ],
         "form3Distractors": [
             "cell",
             "sallen",
-            "sellen",
-            "solden"
+            "sellden",
+            "solden",
+            "salt"
         ]
     },
     {
-        "id": 50,
+        "id": 48,
         "infinitive": "send",
         "languageLevel": 2,
         "form2": "sent",
@@ -990,17 +955,39 @@
             "sand",
             "sended",
             "sound",
-            "sunt"
+            "sunt",
+            "cent"
         ],
         "form3Distractors": [
             "cent",
             "senden",
             "senten",
-            "sounden"
+            "sounden",
+            "scent"
         ]
     },
     {
-        "id": 51,
+        "id": 49,
+        "infinitive": "sing",
+        "languageLevel": 2,
+        "form2": "sang",
+        "form3": "sung",
+        "translation": "петь",
+        "form2Distractors": [
+            "singed",
+            "sung",
+            "seng",
+            "sanged"
+        ],
+        "form3Distractors": [
+            "sang",
+            "singen",
+            "sunged",
+            "sungen"
+        ]
+    },
+    {
+        "id": 50,
         "infinitive": "sit",
         "languageLevel": 2,
         "form2": "sat",
@@ -1020,7 +1007,7 @@
         ]
     },
     {
-        "id": 52,
+        "id": 51,
         "infinitive": "sleep",
         "languageLevel": 2,
         "form2": "slept",
@@ -1037,6 +1024,26 @@
             "slepten",
             "slip",
             "slope"
+        ]
+    },
+    {
+        "id": 52,
+        "infinitive": "wear",
+        "languageLevel": 2,
+        "form2": "wore",
+        "form3": "worn",
+        "translation": "носить",
+        "form2Distractors": [
+            "wour",
+            "weared",
+            "weird",
+            "warn"
+        ],
+        "form3Distractors": [
+            "warn",
+            "woren",
+            "warnen",
+            "warner"
         ]
     },
     {
@@ -1057,60 +1064,6 @@
             "writeen",
             "wroten",
             "wrotte"
-        ]
-    },
-    {
-        "Infinitive": "wear",
-        "Level": 3,
-        "Forms": [
-            {
-                "FormType": 2,
-                "Value": "wore"
-            },
-            {
-                "FormType": 3,
-                "Value": "worn"
-            }
-        ],
-        "Translations": [
-            {
-                "TargetLanguageCode": "ru",
-                "TranslationText": "носить"
-            }
-        ],
-        "Distractors": [
-            {
-                "FormType": 2,
-                "Value": "wour"
-            },
-            {
-                "FormType": 2,
-                "Value": "weared"
-            },
-            {
-                "FormType": 2,
-                "Value": "weird"
-            },
-            {
-                "FormType": 2,
-                "Value": "warn"
-            },
-            {
-                "FormType": 3,
-                "Value": "warn"
-            },
-            {
-                "FormType": 3,
-                "Value": "woren"
-            },
-            {
-                "FormType": 3,
-                "Value": "warnen"
-            },
-            {
-                "FormType": 3,
-                "Value": "warner"
-            }
         ]
     }
 ]

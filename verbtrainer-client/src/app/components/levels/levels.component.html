@@ -7,7 +7,7 @@
         class="level-btn" 
         [class.locked]="isLocked(level.id)"
         [disabled]="isLocked(level.id)"
-        (click)="selectLevel(level.id)">
+        (click)="onSelectLevel(level.id)">
         
         <span class="level-name">{{ loc.t(level.name) }}</span>
         @if (isLocked(level.id)) {

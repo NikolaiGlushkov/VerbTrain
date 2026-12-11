@@ -10,14 +10,13 @@
   justify-content: flex-start;
   row-gap: clamp(10px, 3vh, 24px);
   padding-top: calc(env(safe-area-inset-top, 0px) + clamp(8px, 2vh, 16px));
-  /* увеличивает базовое расстояние под кнопкой "проверить" */
+  /* increases the base spacing below check button */
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px));
   padding-left: 16px;
   padding-right: 16px;
 }
 
-/* =верхний элемент= */
-
+/* Top element */
 .top-header-zone {
   display: flex;
   align-items: center;
@@ -58,8 +57,7 @@
   transform: scale(0.8);
 }
 
-/* =карточка= */
-
+/* Quiz card */
 .quiz-card {
   margin-top: auto;
   margin-bottom: auto;
@@ -81,11 +79,11 @@
   padding: 4px 14px;
   border-radius: 20px;
   text-transform: uppercase;
-  /* в середине указывается предпочтительное целевое значение, к которому будет стремиться отступ, 
-  пока не упрется в заданные рамки */
-  /* 4 - минимальная граница, 
-  0,8 идеальное значение, рассчитывается автоматически (% от высоты экрана)
-  10 максимальная, больше этого отступ не вырастет */
+  /* in the middle sets the preferred target value,
+        which spacing will try to increase until it hits the defined borders */
+  /* 4 - minimal border, 
+        0,8 ideal value, calculated automatically (% of viewport height)
+        10 maximum border, spacing will not grow beyond this */
   margin-bottom: clamp(4px, 0.8vh, 10px); 
   flex-shrink: 1;
   font-size: clamp(10px, 1.5vh, 12px);
@@ -106,28 +104,27 @@
   margin-bottom: clamp(8px, 1vh, 16px);
 }
 
-/* серая плашка форм */
-
+/* container for grey forms */
 .forms-display {
   display: flex;
   align-items: center;
   justify-content: center;
-  /* это расстояние между формами -- неадаптивно! */
+  /* the spacing between the forms -- not adaptive! */
   gap: 8px;
-  /* влияет на размер карточки! */
-  padding: clamp(10px, 2vh, 14px) 12px; /* ! последние 12px это отступ по бокам ! */
+  /* affects card size */
+  padding: clamp(10px, 2vh, 14px) 12px; /* the last 12px are the spacings from he sides */
   border-radius: 14px;
   background-color: #f8fafc;
   border: 1px solid #f1f5f9;
   font-size: clamp(16px, 3.5vw, 18px);
   font-weight: bold;
-  /* Разрешаем элементам падать на новую строку, если им тесно */
+  /* allow elements to fall down if there is tight for them */
   flex-wrap: wrap;
   flex-direction: row;
   width: 100%;
 }
 
-/* ОБЩИЕ БАЗОВЫЕ СТИЛИ ДЛЯ ВСЕХ СЛОТОВ ГЛАГОЛОВ */
+/* Basic common styles for all verb slots */
 .regular-form,
 .missing-form-box {
   font-family: inherit;
@@ -135,35 +132,35 @@
   display: inline-block;
   padding: 6px 16px;
   border-radius: 10px;
-  /* Перенос длинных слов по слогам/буквам, чтобы точно ничего не уехало за экран айфона */
+  /* next line transfer for the long forms to prevent them to go outside the screen  */
   /* word-break: break-word;  */
   /* hyphens: auto; */
   min-width: clamp(100px, 32%, 160px); 
-  /* Разрешаем плашкам расти дальше, если слово очень длинное */
+  /* Allow sotls to grow firther if the word is too long */
   /* flex-grow: 1;  */
 }
 
-/* УНИКАЛЬНЫЕ СТИЛИ ОБЫЧНОЙ ФОРМЫ */
+/* unique styles of usual verb form */
 .regular-form {
   color: #374151;
 }
 
-/* контейнер, в котором лежат формы */
+/* container where the forms lies */
 .form-slot {
   flex: 1 1 min-content;
   display: flex;
   justify-content: center;
   align-items: center;
   min-width: 0;
-  /* Защита от распирания контейнера длинным словом */
-  /*  word-break: break-all; ломает слово на несколько частей если оно не влезает */
+  /* protects the verbform slot overflow because of the long verbform */
+  /* word-break: break-all; break the verb form into multiple lines if it overflows */
 }
 
-/*  УНИКАЛЬНЫЕ СТИЛИ КРАСИВОГО ПОЛЯ ПРОПУСКА (КНОПКА С ВОПРОСОМ)  */
+/* unique stiles of the empty verb slot with the "?" */
 .missing-form-box {
   background-color: #e2e8f0;
   color: #64748b;
-  /* этот padding отвечает за высоту темно серой плашки с ? */
+  /* this padding is responsible for the grey verbform slot with "?" hight */
   padding: 4px 14px;
   border-radius: 8px;
   min-width: 90px;
@@ -171,14 +168,14 @@
   font-weight: 800;
 }
 
-/* Когда слово подставилось - оно загорается синим индиго */
+/* higlights the chosen verb in the slot in indigo */
 .missing-form-box.filled {
   background-color: #dbeafe;
   color: #2563eb;
   box-shadow: inset 0 0 0 1px #bfdbfe;
 }
 
-/* добавлено 2807 отмена выбора */
+/* 2807 choice cancelling */
 /* .missing-form-box.clickable {
   cursor: pointer;
 } */
@@ -193,12 +190,12 @@
   justify-content: center;
   gap: clamp(8px, 1.5vh, 14px);
   width: 100%;
-  /* flex-grow: 1; 26 07 опция, из за которой варианты нажимались вместе с "продожить"*/
+  /* flex-grow: 1; 26 07 because of this the chosen varinats had been pressed with the check button */
   flex-grow: 0;
   margin: 0;
 }
 
-/* Кнопки: текст по центру */
+/* the text on the buttons center */
 .option-btn {
   font-family: inherit;
   width: 100%;
@@ -221,12 +218,12 @@
   color: #2563eb;
 }
 
-/* Эффект прожимания */
+/* button press effect */
 .option-btn:active:not(.selected):not(:disabled) {
   transform: translateY(3px);
 }
 
-/* НИЖНЯЯ ЗОНА: Кнопка проверить */
+/* Bottom zone: Check button */
 .action-block {
   width: 100%;
   margin-top: auto;
@@ -245,7 +242,7 @@
   color: #ffffff;
   background-color: #2563eb;
   border: none;
-  /* если не поставить 5px, то по умолчанию неявно будет 3px */
+  /* Explicitly set to 5px to override the default 3px border width */
   border-bottom: 5px solid #1d4ed8;
   border-radius: 14px;
   transition: all 0.1s ease;
@@ -257,36 +254,36 @@
 
 .check-btn:disabled {
   background-color: #e5e7eb;
-  /* border-bottom: 4px solid #cccccc; нужно было поставить 5px, как и */
-  /* в check btn, тогда при активации кнопки пропадут паразитные сдвиги */
+  /* border-bottom: 4px solid #cccccc; explicity set to 5 px as above 
+                                       to prevent parasite shifts when the button will be activated */
   border-bottom: 5px solid #cccccc;
   color: #afafaf;
   cursor: not-allowed;
 }
 
-/* тут панель еще невидимая! */
-/* выдвигающаяся шторка */
+/* here the panel is still invisible/ hidden */
+/* slide-up result drawer */
 .result-panel {
   position: fixed;
-  /* как только перешел на абсолют сразу появился скролл и шторка стала видна всегда!!! */
+  /* Must remain fixed; switching to absolute causes unwanted scroll and keeps the drawer permanently visible */
   bottom: 0;
   left: 50%;
-  /* Начальное скрытое положение шторки под экраном 100% это "полностью спрятано"! */
+  /* initital hidden position of the drawer under the screeen, 100% means hidden */
   transform: translate(-50%, 100%);
   width: 100%;
   max-width: 450px;
-  /* рассчет паддингов как в корневом контейнере */
+  /* padding calculation like in the main container */
   padding-bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(16px, 2vh, 24px));
   padding-left: 20px;
   padding-right: 20px;
   padding-top: clamp(8px, 2vh, 16px);
   gap: clamp(12px, 2.5vh, 20px);
-  /* высота выдвигающейся шторки */
+  /* the hight of the slide-up drawer */
   min-height: auto;
-  /* Максимальная высота — не более 45% экрана, чтобы не перекрыть весь квиз */
+  /* max height is less that 45% of the screen to avoid covering the quiz card */
   max-height: 45dvh;
   display: flex;
-  /* 29 07 после этой настройки надпись и кнопка расположились друг под другом */
+  /* 29 07 after this sitting description turns out under the header */
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
@@ -294,7 +291,7 @@
   z-index: 1;
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
   border-top-left-radius: 20px;
-  /* Закругляем верхние углы шторки для красоты */
+  /* round the top corners of the drawer */
   border-top-right-radius: 20px;
 }
 
@@ -349,12 +346,12 @@
   color: white;
 }
 
-/* ЭФФЕКТ ПРОЖИМАНИЯ ПРИ НАЖАТИИ */
+/* Button press effect */
 .next-btn:active {
   transform: translateY(3px);
 }
 
-/* СТИЛИ ДЛЯ ЭКРАНОВ ЗАВЕРШЕНИЯ */
+/* transition screen styles */
 .end-screen {
   flex-grow: 1;
   display: flex;

@@ -82,7 +82,7 @@
     <button class="next-btn" (click)="onNextQuiz()">{{ loc.t('continue') }}</button>
   </div>
   }
-  
+
   <!-- ЭКРАНЫ ПРОМЕЖУТОЧНОЙ ПОБЕДЫ  -->
   @if (isLevelFinished()) {
   <div class="end-screen success-screen">
@@ -101,19 +101,19 @@
     <div class="icon-celebrate">💔</div>
     <h1>{{ loc.t('game_over') }}</h1>
     <p>{{ loc.t('try_again_desc') }}</p>
-    <button class="check-btn" (click)="restartLevel()">{{ loc.t('retry') }}</button>
+    <button class="check-btn" (click)="onRestartLevel()">{{ loc.t('retry') }}</button>
     <button class="check-btn" (click)="goToMenu()"> {{ loc.t('menu') }} </button>
   </div>
   }
 
   <!-- ЭКРАН ОКОНЧАТЕЛЬНОЙ ПОБЕДЫ -->
 
-@if (isFinalVictory()) {
+  @if (isFinalVictory()) {
   <div class="end-screen final-victory-screen">
     <div class="icon-celebrate">🏆</div>
     <h1>{{ loc.t('game_finished') }}</h1>
     <p>{{ loc.t('congratulation') }}</p>
     <button class="check-btn" (click)="goToMenu()">{{ loc.t('menu') }}</button>
   </div>
-}
+  }
 </div>

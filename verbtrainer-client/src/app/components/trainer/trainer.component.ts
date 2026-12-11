@@ -22,7 +22,7 @@ export class TrainerComponent implements OnInit {
   private verbService = inject(VerbService);
   protected loc = inject(LocalizationService);
 
-  // Состояния промежуточных экранов 
+  // transition screens states
   protected isLevelFinished = signal<boolean>(false);
   protected isGameOver = signal<boolean>(false);
   protected isFinalVictory = signal<boolean>(false);
@@ -59,10 +59,8 @@ export class TrainerComponent implements OnInit {
     return LanguageLevel[levelNum] ? `${LanguageLevel[levelNum]}` : this.loc.t('custom_level');
   });
 
-  protected restartLevel(): void {
-    this.resetLevel();
-    this.verbsList = shuffleArray(this.verbsList);
-    this.startNewQuiz();
+  protected onRestartLevel(): void {
+    this.startLevel(this.verbsList);
   }
 
   private startLevel(verbs: IVerb[]): void {
@@ -95,9 +93,7 @@ export class TrainerComponent implements OnInit {
     const correctAnswer = this.getCorrectAnswer();
     const distractors = randomForm === 2 ? activeVerb.form2Distractors : activeVerb.form3Distractors;
 
-    // дистракторов может быть больше больше 4 в джейсоне, но будут взяты только одни и те же первые 4! 
-    // но можно сделать shuffle и тогда будет больше вариативности
-    const allOptions = [correctAnswer, ...distractors.slice(0, 4)];
+    const allOptions = [correctAnswer, ...shuffleArray(distractors).slice(0, 4)];
     this.quizOptions.set(shuffleArray(allOptions));
   }
 
@@ -162,9 +158,15 @@ export class TrainerComponent implements OnInit {
 
   // 20 11 навигация кнопки "дальше"
   protected goToNextLevel(): void {
-    // 08 12 тут по хорошему бы проверять, доступен ли след уровень
-    const nextLevel = this.selectedLevel() + 1;
 
+    const nextLevel = this.selectedLevel() + 1;
+    const lastLevel = this.progressService.lastLevel;
+    // 10 12 проверка, доступен ли след уровень
+    if (!lastLevel || nextLevel > lastLevel) {
+      // 10 12 Если следующего уровня нет; создать экран "в разработке"
+      this.goToMenu();
+      return;
+    }
     this.router.navigate(['/trainer', this.studiedLanguage(), nextLevel]).then(() => {
       this.initializeLevel(nextLevel);
     });
@@ -175,6 +177,13 @@ export class TrainerComponent implements OnInit {
     // Загружаем глаголы с бэкенда или ассетов
     this.verbService.getVerbs(this.studiedLanguage(), level)
       .pipe(take(1))
-      .subscribe((verbs) => this.startLevel(verbs)); // 08 12 вот тут надо делать проверку на наличие глаголов на уровне
+      .subscribe((verbs) => {
+        if (!verbs || verbs.length === 0) {
+          // 10 12 Если глаголов на уровне нет; создать экран "в разработке"
+          this.goToMenu();
+          return;
+        }
+        this.startLevel(verbs);
+      }); 
   }
 }

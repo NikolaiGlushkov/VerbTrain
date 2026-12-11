@@ -1,5 +1,5 @@
 import { Injectable, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable, map, shareReplay } from 'rxjs';
 import { IVerb } from '../models/verb.model';
 import { environment } from '../../environments/environment';
@@ -17,7 +17,7 @@ export class VerbService {
   private verbsData$: Observable<IVerb[]> | null = null;
 
   // метод принимает в параметры код языка и уровень сложности, возвращает список глаголов
-  getVerbs(langCode: string, level: number): Observable<IVerb[]> {
+  public getVerbs(langCode: string, level: number): Observable<IVerb[]> {
     if (!this.verbsData$) {
       this.verbsData$ = this.http.get<IVerb[]>(this.apiUrl).pipe(
         shareReplay(1)
@@ -34,7 +34,7 @@ export class VerbService {
     );
   }
 
-  clearCache(): void {
+  public clearCache(): void {
     this.verbsData$ = null;
   }
 }

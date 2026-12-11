@@ -1,4 +1,4 @@
-/* Контейнер меню выбора уровней */
+/* Main container */
 .levels-container {
     display: flex;
     flex-direction: column;
@@ -9,7 +9,7 @@
     background-color: #ffffff; 
 }
 
-/* Заголовок */
+/* Header */
 .menu-title {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     font-size: clamp(20px, 5.5vh, 28px); 
@@ -19,7 +19,7 @@
     font-weight: bold;
 }
 
-/* Вертикальный список */
+/* vertical list */
 .levels-list {
     display: flex;
     flex-direction: column;
@@ -28,7 +28,7 @@
     max-width: 450px; 
 }
 
-/* Базовый стиль крупной мобильной кнопки */
+/* base style for large mobile button */
 .level-btn {
     display: flex;
     align-items: center;
@@ -51,12 +51,12 @@
     transition: all 0.1s ease;
 }
 
-/* Эффект нажатия */
+/* press effect */
 .level-btn:active:not(:disabled) {
     transform: translateY(3px);
 }
 
-/* Стиль для заблокированных уровней */
+/* locked levels style */
 .level-btn:disabled,
 .level-btn.locked {
     background-color: #e5e7eb;
@@ -66,7 +66,7 @@
     transform: none;
 }
 
-/* Иконка замочка */
+/* lock icon */
 .lock-icon {
     position: absolute;
     right: 20px;

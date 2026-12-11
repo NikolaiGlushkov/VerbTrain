@@ -1,6 +1,7 @@
 import { Injectable, signal } from '@angular/core';
 import { LanguageLevel } from '../models/language-level.enum';
 import { Preferences } from '@capacitor/preferences';
+import { ILevel } from '../models/level.model';
 
 @Injectable({
   providedIn: 'root'
@@ -10,8 +11,8 @@ export class ProgressService {
   private readonly LEVEL_KEY = 'max_unlocked_level';
 
   // 19 11 Единый список уровней (перенесли из levels.component.ts и добавили hasContent)
-  // name => nameKey? localization
-  private readonly levelsConfig = [
+  // name переименовать в nameKey? 
+  private readonly levelsConfig: ILevel[] = [
     { id: 1, name: 'level_a1', value: LanguageLevel.A1, hasContent: true },
     { id: 2, name: 'level_a2', value: LanguageLevel.A2, hasContent: true },
     { id: 3, name: 'level_b1', value: LanguageLevel.B1, hasContent: false },
@@ -25,17 +26,12 @@ export class ProgressService {
   // Храним максимальный открытый уровень пользователя в меню (по умолчанию 1)
   private _maxUnlockedLevel = signal<number>(1);
   // Публичный сигнал, на который будут подписываться компоненты меню
-  // readonly maxUnlockedLevel = computed(() => this.maxUnlockedLevelSignal());
   readonly maxUnlockedLevel = this._maxUnlockedLevel.asReadonly();
 
   private readonly _userId = signal<string>('');
   readonly userId = this._userId.asReadonly();
 
-  // 08 12 тут констурктор нужен
   constructor() {
-    // В будущем здесь будет чтение из Capacitor: Preferences.get({ key: 'user_level' })
-    // 19 11 При капаситор можно использовать отделньый метод initProgress(), 
-    //  либо вызвать capacitorpreferences здесь, если потребуется асинхронный старт
     this.initStorage();
   }
 
@@ -46,23 +42,23 @@ export class ProgressService {
   }
 
   // 19 11 Возвращает активные уровни для главного меню
-  getLevelsForMenu() {
+  public getLevelsForMenu(): ILevel[] {
     return this.levelsConfig.filter((item) => item.hasContent);
   }
 
   //Проверяет, разблокирован ли конкретный уровень в меню
-  isLevelUnlockedInMenu(level: number): boolean {
+  public isLevelUnlockedInMenu(level: number): boolean {
     return level <= this._maxUnlockedLevel();
   }
 
   // Разблокирует следующий уровень в меню, если текущий успешно пройден
-  async unlockNextLevel(currentLevel: number): Promise<void> {
+  public async unlockNextLevel(currentLevel: number): Promise<void> {
     const nextLevel = currentLevel + 1;
     // 18.11 эта проверка нужна, чтобы пользователь мог перепройти уже открытый уровень
     if (currentLevel === this._maxUnlockedLevel()) {
       this._maxUnlockedLevel.set(nextLevel);
-      // В будущем здесь будет запись в Capacitor: Preferences.set({ key: 'user_level', value: ... })
-      // И отправка пакета (Batching) на бэкенд Minimal API
+      // В будущем здесь будет отправка пакета (Batching) на бэкенд Minimal API
+      // capacitor
       await Preferences.set({
         key: this.LEVEL_KEY,
         value: nextLevel.toString(),
@@ -71,7 +67,7 @@ export class ProgressService {
   }
 
   private async initStorage(): Promise<void> {
-    // 1. Проверяем или создаем UUID пользователя
+    // Проверяем или создаем UUID пользователя
     const { value: savedUuid } = await Preferences.get({ key: this.USER_ID_KEY });
     if (savedUuid) {
       this._userId.set(savedUuid);
@@ -81,7 +77,7 @@ export class ProgressService {
       await Preferences.set({ key: this.USER_ID_KEY, value: newUuid });
     }
 
-    // 2. Загружаем сохраненный уровень (привязанный к этому устройству/UUID)
+    // Загружаем сохраненный уровень (привязанный к этому устройству/UUID)
     const { value: savedLevel } = await Preferences.get({ key: this.LEVEL_KEY });
     if (savedLevel) {
       this._maxUnlockedLevel.set(Number(savedLevel) as LanguageLevel);
